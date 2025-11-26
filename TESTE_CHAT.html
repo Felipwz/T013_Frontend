@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste do Sistema de Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .status {
+            text-align: center;
+            padding: 15px;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(76, 175, 80, 0.5);
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #ffd700;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .emoji {
+            font-size: 1.5em;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-list li::before {
+            content: "✅";
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Sistema de Chat WebSocket</h1>
+        <p class="subtitle">Sistema com múltiplas salas usando WebSocket e RabbitMQ</p>
+        
+        <div class="status">
+            <strong>✅ Servidor Rodando em:</strong><br>
+            <a href="http://localhost:3000/chat" style="color: #ffd700; font-size: 1.2em;">http://localhost:3000/chat</a>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="emoji">🧪</span> Testes Rápidos</h2>
+            <p>Clique nos botões abaixo para abrir múltiplas janelas e testar o sistema:</p>
+            
+            <div class="test-buttons">
+                <button onclick="window.open('http://localhost:3000/chat', '_blank')">
+                    🚀 Abrir Chat (Nova Aba)
+                </button>
+                <button onclick="openMultiple(2)">
+                    👥 Abrir 2 Janelas
+                </button>
+                <button onclick="openMultiple(3)">
+                    👨‍👩‍👦 Abrir 3 Janelas
+                </button>
+                <button onclick="openMultiple(4)">
+                    👨‍👩‍👧‍👦 Abrir 4 Janelas
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="emoji">📋</span> Como Testar</h2>
+            <div class="instructions">
+                <ol>
+                    <li><strong>Teste 1 - Mesma Sala:</strong>
+                        <ul>
+                            <li>Abra 2 janelas</li>
+                            <li>Em ambas, escolha "Sala Aula"</li>
+                            <li>Envie mensagens → Devem aparecer nas duas janelas</li>
+                        </ul>
+                    </li>
+                    <li><strong>Teste 2 - Salas Diferentes (Isolamento):</strong>
+                        <ul>
+                            <li>Abra 2 janelas</li>
+                            <li>Janela 1: "Sala Aula" | Janela 2: "Sala Trabalho"</li>
+                            <li>Envie mensagens → NÃO devem aparecer na outra sala</li>
+                        </ul>
+                    </li>
+                    <li><strong>Teste 3 - Trocar de Sala:</strong>
+                        <ul>
+                            <li>Entre em uma sala e envie mensagens</li>
+                            <li>Clique em "Trocar Sala"</li>
+                            <li>Escolha outra sala → Mensagens antigas não aparecem</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="emoji">✨</span> Funcionalidades Implementadas</h2>
+            <ul class="feature-list">
+                <li>Duas salas independentes (Sala Aula e Sala Trabalho)</li>
+                <li>Exchanges fanout no RabbitMQ (quando disponível)</li>
+                <li>Seleção de sala pelo usuário</li>
+                <li>Mensagens isoladas por sala</li>
+                <li>Interface visual com identificação da sala</li>
+                <li>Hook useWebSocket customizado</li>
+                <li>Notificações de entrada/saída de usuários</li>
+                <li>Suporte a múltiplos usuários simultâneos</li>
+                <li>Fallback sem RabbitMQ (broadcast direto)</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="emoji">🔧</span> Informações Técnicas</h2>
+            <p><strong>Backend:</strong> Node.js, Express, WebSocket (ws), RabbitMQ (amqplib)</p>
+            <p><strong>Frontend:</strong> React 19, TypeScript, Bootstrap 5, Vite</p>
+            <p><strong>Arquitetura:</strong> WebSocket Server + Exchange Fanout + Multi-Room</p>
+            <p><strong>Documentação:</strong> Veja o arquivo <code>CHAT_README.md</code></p>
+        </div>
+    </div>
+
+    <script>
+        function openMultiple(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    window.open('http://localhost:3000/chat', '_blank');
+                }, i * 300);
+            }
+        }
+
+        // Verificar se o servidor está online
+        fetch('http://localhost:3000/chat')
+            .then(() => {
+                console.log('✅ Servidor online e funcionando!');
+            })
+            .catch(() => {
+                alert('⚠️ Servidor não está respondendo. Execute: npm run dev');
+            });
+    </script>
+</body>
+</html>
