@@ -100,30 +100,32 @@ export const Chat: React.FC = () => {
             <div className="container mt-5">
                 <div className="row justify-content-center">
                     <div className="col-md-6">
-                        <div className="card shadow">
-                            <div className="card-body p-5">
-                                <h2 className="card-title text-center mb-4">Bem-vindo ao Chat!</h2>
+                        <div className="card shadow-lg border-0" style={{ borderRadius: '15px' }}>
+                            <div className="card-body p-5" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+                                <h2 className="card-title text-center mb-4 text-white fw-bold">💬 Seja Bem-vindo!</h2>
                                 <form onSubmit={handleUsernameSubmit}>
                                     <div className="mb-3">
-                                        <label htmlFor="username" className="form-label">
-                                            Digite seu nome:
+                                        <label htmlFor="username" className="form-label text-white fw-semibold">
+                                            👤 Como você se chama?
                                         </label>
                                         <input
                                             type="text"
                                             id="username"
                                             className="form-control form-control-lg"
+                                            style={{ borderRadius: '10px', border: '2px solid #fff' }}
                                             value={username}
                                             onChange={(e) => setUsername(e.target.value)}
-                                            placeholder="Seu nome"
+                                            placeholder="Digite seu nome aqui..."
                                             maxLength={20}
                                             required
                                         />
                                     </div>
                                     <button 
                                         type="submit" 
-                                        className="btn btn-primary btn-lg w-100"
+                                        className="btn btn-light btn-lg w-100 fw-bold"
+                                        style={{ borderRadius: '10px', color: '#667eea' }}
                                     >
-                                        Entrar
+                                        🚀 Começar a Conversar
                                     </button>
                                 </form>
                             </div>
@@ -140,33 +142,35 @@ export const Chat: React.FC = () => {
             <div className="container mt-5">
                 <div className="row justify-content-center">
                     <div className="col-md-8">
-                        <div className="card shadow">
-                            <div className="card-body p-5">
-                                <h2 className="card-title text-center mb-4">
-                                    Olá, {username}! Escolha uma sala:
+                        <div className="card shadow-lg border-0" style={{ borderRadius: '15px' }}>
+                            <div className="card-body p-5" style={{ background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' }}>
+                                <h2 className="card-title text-center mb-4 text-white fw-bold">
+                                    👋 Olá, {username}! Escolha seu destino:
                                 </h2>
-                                <div className="d-flex justify-content-center gap-3 mb-3">
-                                    <span className={`badge ${isConnected ? 'bg-success' : 'bg-danger'}`}>
-                                        {isConnected ? 'Conectado' : 'Desconectado'}
+                                <div className="d-flex justify-content-center gap-3 mb-4">
+                                    <span className={`badge ${isConnected ? 'bg-success' : 'bg-danger'} px-3 py-2`} style={{ fontSize: '0.9rem' }}>
+                                        {isConnected ? '🟢 Online' : '🔴 Offline'}
                                     </span>
                                 </div>
-                                <div className="row g-3">
+                                <div className="row g-4">
                                     <div className="col-md-6">
                                         <button
-                                            className="btn btn-primary btn-lg w-100 p-4"
+                                            className="btn btn-light btn-lg w-100 p-4 fw-bold"
+                                            style={{ borderRadius: '15px', border: '3px solid white' }}
                                             onClick={() => handleJoinRoom(ROOMS.SALA_AULA)}
                                             disabled={!isConnected}
                                         >
-                                            <div>Sala Aula</div>
+                                            <div style={{ fontSize: '1.2rem' }}>📚 Sala Aula</div>
                                         </button>
                                     </div>
                                     <div className="col-md-6">
                                         <button
-                                            className="btn btn-success btn-lg w-100 p-4"
+                                            className="btn btn-light btn-lg w-100 p-4 fw-bold"
+                                            style={{ borderRadius: '15px', border: '3px solid white' }}
                                             onClick={() => handleJoinRoom(ROOMS.SALA_TRABALHO)}
                                             disabled={!isConnected}
                                         >
-                                            <div>Sala Trabalho</div>
+                                            <div style={{ fontSize: '1.2rem' }}>💼 Sala Trabalho</div>
                                         </button>
                                     </div>
                                 </div>
@@ -182,35 +186,36 @@ export const Chat: React.FC = () => {
     return (
         <div className="container-fluid vh-100 d-flex flex-column p-0">
             {/* Header */}
-            <div className="bg-primary text-white p-3">
+            <div className="text-white p-3" style={{ background: 'linear-gradient(90deg, #667eea 0%, #764ba2 100%)' }}>
                 <div className="container">
                     <div className="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 className="mb-0">
-                                {getRoomDisplayName(currentRoom)}
+                            <h4 className="mb-0 fw-bold">
+                                {currentRoom === ROOMS.SALA_AULA ? '📚' : '💼'} {getRoomDisplayName(currentRoom)}
                             </h4>
-                            <small>Conectado como: {username}</small>
+                            <small className="opacity-75">👤 {username}</small>
                         </div>
                         <button
-                            className="btn btn-light btn-sm"
+                            className="btn btn-light btn-sm fw-semibold"
+                            style={{ borderRadius: '20px' }}
                             onClick={() => {
                                 setCurrentRoom('');
                                 setSelectedRoom('');
                                 setMessages([]);
                             }}
                         >
-                            Trocar Sala
+                            🔄 Trocar Sala
                         </button>
                     </div>
                 </div>
             </div>
 
             {/* Messages Area */}
-            <div className="flex-grow-1 overflow-auto bg-light p-3">
+            <div className="flex-grow-1 overflow-auto p-3" style={{ background: 'linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%)' }}>
                 <div className="container">
                     {messages.length === 0 ? (
                         <div className="text-center text-muted mt-5">
-                            <p>Nenhuma mensagem ainda. Seja o primeiro a enviar!</p>
+                            <p style={{ fontSize: '1.1rem' }}>💬 Nenhuma mensagem ainda. Seja o primeiro!</p>
                         </div>
                     ) : (
                         messages.map((msg) => {
@@ -222,26 +227,31 @@ export const Chat: React.FC = () => {
                                         className={`mb-3 d-flex ${isOwnMessage ? 'justify-content-end' : 'justify-content-start'}`}
                                     >
                                         <div 
-                                            className={`card ${isOwnMessage ? 'bg-primary text-white' : 'bg-white'}`}
-                                            style={{ maxWidth: '70%' }}
+                                            className={`card shadow-sm ${isOwnMessage ? 'text-white' : 'bg-white'}`}
+                                            style={{ 
+                                                maxWidth: '70%', 
+                                                borderRadius: '15px',
+                                                background: isOwnMessage ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'white',
+                                                border: isOwnMessage ? 'none' : '1px solid #dee2e6'
+                                            }}
                                         >
-                                            <div className="card-body p-2">
+                                            <div className="card-body p-3">
                                                 <div className="d-flex justify-content-between align-items-start mb-1">
                                                     <strong className="me-2">{msg.username}</strong>
-                                                    <small className={isOwnMessage ? 'text-white-50' : 'text-muted'}>
+                                                    <small className={isOwnMessage ? 'text-white-50' : 'text-muted'} style={{ fontSize: '0.75rem' }}>
                                                         {formatTime(msg.timestamp)}
                                                     </small>
                                                 </div>
-                                                <div>{msg.message}</div>
+                                                <div style={{ wordBreak: 'break-word' }}>{msg.message}</div>
                                             </div>
                                         </div>
                                     </div>
                                 );
                             } else if (msg.type === 'user_joined' || msg.type === 'user_left') {
                                 return (
-                                    <div key={msg.id} className="text-center my-2">
-                                        <small className="badge bg-secondary">
-                                            {msg.message} - {formatTime(msg.timestamp)}
+                                    <div key={msg.id} className="text-center my-3">
+                                        <small className="badge px-3 py-2" style={{ background: 'linear-gradient(90deg, #a8edea 0%, #fed6e3 100%)', color: '#495057', borderRadius: '20px' }}>
+                                            {msg.type === 'user_joined' ? '👋' : '👋'} {msg.message} • {formatTime(msg.timestamp)}
                                         </small>
                                     </div>
                                 );
@@ -254,24 +264,31 @@ export const Chat: React.FC = () => {
             </div>
 
             {/* Message Input */}
-            <div className="bg-white border-top p-3">
+            <div className="bg-white border-top p-3 shadow-lg">
                 <div className="container">
                     <form onSubmit={handleSendMessage}>
-                        <div className="input-group">
+                        <div className="input-group input-group-lg">
                             <input
                                 type="text"
                                 className="form-control"
-                                placeholder="Digite sua mensagem..."
+                                style={{ borderRadius: '25px 0 0 25px', border: '2px solid #667eea' }}
+                                placeholder="💬 Escreva algo incrível..."
                                 value={messageInput}
                                 onChange={(e) => setMessageInput(e.target.value)}
                                 disabled={!isConnected}
                             />
                             <button 
                                 type="submit" 
-                                className="btn btn-primary"
+                                className="btn text-white fw-bold"
+                                style={{ 
+                                    borderRadius: '0 25px 25px 0', 
+                                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                                    border: 'none',
+                                    minWidth: '100px'
+                                }}
                                 disabled={!isConnected || !messageInput.trim()}
                             >
-                                Enviar
+                                ✉️ Enviar
                             </button>
                         </div>
                     </form>
